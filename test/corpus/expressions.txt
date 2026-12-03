@@ -325,6 +325,78 @@ f<T>(x)
         (identifier)))))
 
 ==================================
+Generic calls with import types
+==================================
+
+g<typeof import('x')>();
+g<import('x').T>();
+const a = await importOriginal<typeof import('mod')>();
+f<typeof import('x')>(1);
+a < typeof import('x');
+
+---
+
+(program
+  (expression_statement
+    (call_expression
+      (identifier)
+      (type_arguments
+        (type_query
+          (call_expression
+            (import)
+            (arguments
+              (string
+                (string_fragment))))))
+      (arguments)))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (type_arguments
+        (member_expression
+          (call_expression
+            (import)
+            (arguments
+              (string
+                (string_fragment))))
+          (property_identifier)))
+      (arguments)))
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (call_expression
+        (await_expression
+          (identifier))
+        (type_arguments
+          (type_query
+            (call_expression
+              (import)
+              (arguments
+                (string
+                  (string_fragment))))))
+        (arguments))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (type_arguments
+        (type_query
+          (call_expression
+            (import)
+            (arguments
+              (string
+                (string_fragment))))))
+      (arguments
+        (number))))
+  (expression_statement
+    (binary_expression
+      (identifier)
+      (unary_expression
+        (call_expression
+          (import)
+          (arguments
+            (string
+              (string_fragment))))))))
+
+==================================
 Instantiation expressions
 ==================================
 
