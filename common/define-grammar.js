@@ -846,6 +846,7 @@ module.exports = function defineGrammar(dialect) {
         field('object', choice(
           $.identifier,
           $.this,
+          $.super,
           alias($._type_query_subscript_expression, $.subscript_expression),
           alias($._type_query_member_expression, $.member_expression),
           alias($._type_query_call_expression, $.call_expression),

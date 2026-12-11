@@ -2214,3 +2214,27 @@ import something from 'foo.css' assert { type: 'css' }
           (property_identifier)
           (string
             (string_fragment)))))))
+
+=========================
+Super as an object in type queries
+=========================
+
+interface M {
+  [keys: typeof super.foo]: string;
+}
+
+---
+
+(program
+  (interface_declaration
+    name: (type_identifier)
+    body: (interface_body
+      (index_signature
+        name: (identifier)
+        index_type: (type_query
+          (member_expression
+            object: (super)
+            property: (property_identifier)))
+        type: (type_annotation
+          (predefined_type))))))
+
