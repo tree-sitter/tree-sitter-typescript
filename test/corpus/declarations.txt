@@ -1290,6 +1290,35 @@ export interface I { }
       (type_identifier)
       (interface_body))))
 
+====================================
+Anonymous default-exported abstract class
+====================================
+
+export default abstract class<T> extends Base<T> {
+  abstract value(): T;
+}
+
+const following = 1;
+
+---
+
+(program
+  (export_statement
+    value: (abstract_class_declaration
+      type_parameters: (type_parameters
+        (type_parameter name: (type_identifier)))
+      (class_heritage
+        (extends_clause
+          value: (identifier)
+          type_arguments: (type_arguments (type_identifier))))
+      body: (class_body
+        (abstract_method_signature
+          name: (property_identifier)
+          parameters: (formal_parameters)
+          return_type: (type_annotation (type_identifier))))))
+  (lexical_declaration
+    (variable_declarator name: (identifier) value: (number))))
+
 =======================================
 Classes with generic parameters
 =======================================

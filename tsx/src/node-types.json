@@ -499,7 +499,7 @@
       },
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type_identifier",
@@ -1996,6 +1996,10 @@
         "multiple": false,
         "required": false,
         "types": [
+          {
+            "type": "abstract_class_declaration",
+            "named": true
+          },
           {
             "type": "expression",
             "named": true
