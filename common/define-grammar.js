@@ -320,6 +320,12 @@ module.exports = function defineGrammar(dialect) {
       export_statement: ($, previous) => choice(
         previous,
         seq(
+          repeat(field('decorator', $.decorator)),
+          'export',
+          'default',
+          field('value', alias($._anonymous_abstract_class, $.abstract_class_declaration)),
+        ),
+        seq(
           'export',
           'type',
           $.export_clause,
@@ -552,10 +558,21 @@ module.exports = function defineGrammar(dialect) {
         'abstract',
         'class',
         field('name', $._type_identifier),
+        $._abstract_class_body,
+      )),
+
+      _anonymous_abstract_class: $ => seq(
+        repeat(field('decorator', $.decorator)),
+        'abstract',
+        'class',
+        $._abstract_class_body,
+      ),
+
+      _abstract_class_body: $ => seq(
         field('type_parameters', optional($.type_parameters)),
         optional($.class_heritage),
         field('body', $.class_body),
-      )),
+      ),
 
       class_declaration: $ => prec.left('declaration', seq(
         repeat(field('decorator', $.decorator)),
